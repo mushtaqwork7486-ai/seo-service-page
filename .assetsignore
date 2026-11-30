@@ -1,0 +1,6 @@
+# Worker/backend source and deployment configuration must not be public static assets
+worker.js
+functions/
+wrangler.jsonc
+.assetsignore
+KEYWORD-TOOL-SETUP.md
