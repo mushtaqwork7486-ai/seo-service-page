@@ -6,16 +6,17 @@ export default {
 
     if (url.pathname === "/api/keyword-research") {
       if (request.method === "POST") {
-        return onRequestPost({ request, env, params: {}, waitUntil: promise => {
-          if (typeof ctx !== "undefined" && ctx.waitUntil) ctx.waitUntil(promise);
-        }});
+        return onRequestPost({ request, env });
       }
       if (request.method === "GET") {
-        return onRequestGet({ request, env, params: {} });
+        return onRequestGet({ request, env });
       }
       return new Response(JSON.stringify({ error: "Method not allowed." }), {
         status: 405,
-        headers: { "content-type": "application/json; charset=utf-8", "allow": "GET, POST" }
+        headers: {
+          "content-type": "application/json; charset=utf-8",
+          "allow": "GET, POST"
+        }
       });
     }
 
